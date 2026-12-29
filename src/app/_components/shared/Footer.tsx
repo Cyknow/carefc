@@ -55,7 +55,7 @@ export function Footer() {
           <h5 className="font-bold mb-2 text-[#FFD700] uppercase text-xs tracking-widest opacity-100">Take Action Now</h5>
           
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-            <Link href="/cpa" className="block text-center rounded-xl bg-white/10 border border-white/20 py-3 text-sm font-bold text-white hover:bg-white hover:text-[#001F5C] transition-all">
+            <Link href="/signup" className="block text-center rounded-xl bg-white/10 border border-white/20 py-3 text-sm font-bold text-white hover:bg-white hover:text-[#001F5C] transition-all">
               Join as Affiliate
             </Link>
           </motion.div>
