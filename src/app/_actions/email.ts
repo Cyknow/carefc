@@ -12,9 +12,9 @@ interface SendEmailParams {
     | "OTP"
     | "WELCOME"
     // | "APPLICATION_RECEIPT"
-    // | "JOB_APPLICATION"
+    | "JOB_APPLICATION"
     // | "PARTNERSHIP"
-    // | "ENQUIRY"
+    | "ENQUIRY"
     | "PROFILE_EMAIL_CHANGE"
     | "PROFILE_PASSWORD_CHANGE";
   senderEmail: string;
@@ -92,22 +92,22 @@ export async function sendFormToInbox(params: SendEmailParams) {
     //   `;
     //   break;
 
-    // case "JOB_APPLICATION":
-    //   htmlContent = `
-    //     <div style="font-family: sans-serif; padding: 20px;">
-    //       <h2>New Job Application Submission</h2>
-    //       <p><b>Applicant Name:</b> ${params.submissionData.fullName}</p>
-    //       <p><b>Applicant Email:</b> ${params.senderEmail}</p>
-    //       <p><b>Target Position:</b> ${params.submissionData.position}</p>
-    //       <p><b>Phone:</b> ${params.submissionData.phone || "N/A"}</p>
-    //       <p><b>LinkedIn/Portfolio:</b> ${params.submissionData.linkedinUrl || "N/A"}</p>
-    //       <p><b>Cover Statement:</b></p>
-    //       <blockquote style="background: #f3f4f6; padding: 10px; border-left: 4px solid #1e3a8a;">
-    //         ${params.submissionData.message || params.submissionData.coverLetter || "N/A"}
-    //       </blockquote>
-    //     </div>
-    //   `;
-    //   break;
+    case "JOB_APPLICATION":
+      htmlContent = `
+        <div style="font-family: sans-serif; padding: 20px;">
+          <h2>New Job Application Submission</h2>
+          <p><b>Applicant Name:</b> ${params.submissionData.fullName}</p>
+          <p><b>Applicant Email:</b> ${params.senderEmail}</p>
+          <p><b>Target Position:</b> ${params.submissionData.position}</p>
+          <p><b>Phone:</b> ${params.submissionData.phone || "N/A"}</p>
+          <p><b>LinkedIn/Portfolio:</b> ${params.submissionData.linkedinUrl || "N/A"}</p>
+          <p><b>Cover Statement:</b></p>
+          <blockquote style="background: #f3f4f6; padding: 10px; border-left: 4px solid #1e3a8a;">
+            ${params.submissionData.message || params.submissionData.coverLetter || "N/A"}
+          </blockquote>
+        </div>
+      `;
+      break;
 
     // case "PARTNERSHIP":
     //   htmlContent = `
@@ -119,18 +119,18 @@ export async function sendFormToInbox(params: SendEmailParams) {
     //   `;
     //   break;
 
-    // case "ENQUIRY":
-    //   htmlContent = `
-    //     <div style="font-family: sans-serif; padding: 20px;">
-    //       <h2>General Platform Enquiry / User Profile Data</h2>
-    //       <p><b>Sender Email:</b> ${params.senderEmail}</p>
-    //       <p><b>Content:</b></p>
-    //       <div style="background: #f3f4f6; padding: 12px; border-radius: 8px;">
-    //         ${params.submissionData.message || JSON.stringify(params.submissionData, null, 2)}
-    //       </div>
-    //     </div>
-    //   `;
-    //   break;
+    case "ENQUIRY":
+      htmlContent = `
+        <div style="font-family: sans-serif; padding: 20px;">
+          <h2>General Platform Enquiry / User Profile Data</h2>
+          <p><b>Sender Email:</b> ${params.senderEmail}</p>
+          <p><b>Content:</b></p>
+          <div style="background: #f3f4f6; padding: 12px; border-radius: 8px;">
+            ${params.submissionData.message || JSON.stringify(params.submissionData, null, 2)}
+          </div>
+        </div>
+      `;
+      break;
 
     case "PROFILE_EMAIL_CHANGE":
       htmlContent = `
@@ -154,13 +154,13 @@ export async function sendFormToInbox(params: SendEmailParams) {
   // 1. Determine Correct Primary Recipient
   const isUserDestination =
     params.formType === "OTP" ||
-    params.formType === "WELCOME";
+    params.formType === "WELCOME" ||
     // params.formType === "APPLICATION_RECEIPT" ||
-    // params.formType === "JOB_APPLICATION" ||
+    params.formType === "JOB_APPLICATION" ||
     // params.formType === "PARTNERSHIP" ||
-    // params.formType === "ENQUIRY" ||
-    // params.formType === "PROFILE_EMAIL_CHANGE" ||
-    // params.formType === "PROFILE_PASSWORD_CHANGE";
+    params.formType === "ENQUIRY" ||
+    params.formType === "PROFILE_EMAIL_CHANGE" ||
+    params.formType === "PROFILE_PASSWORD_CHANGE";
 
   const recipientEmail = isUserDestination ? params.senderEmail : HR_INBOX_EMAIL;
 

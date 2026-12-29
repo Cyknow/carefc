@@ -10,8 +10,9 @@ import {
 } from "@/app/_constantsTypes/ContentRegistry";
 import { useCareers } from "@/app/_hooks/useCareers";
 import BlogHome from "../blog/page";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import AdvancedApplicationForm from "./Apply";
+
 // import Vasertile from "../charityPage/Vasertile";
 
 // type ApplicationFormProps ={
@@ -163,7 +164,15 @@ export default function CareersPage() {
         </div>
 
         {/* APPLICATION FORM */}
-        <AdvancedApplicationForm/>
+        <Suspense
+          fallback={
+            <div className="max-w-3xl mx-auto p-8 rounded-2xl border border-white/10 bg-slate-950 text-slate-400 text-center my-8">
+              Loading application form...
+            </div>
+          }
+        >
+          <AdvancedApplicationForm />
+        </Suspense>
 
         {/* <motion.div 
   variants={GLOBAL_VARIANTS.itemFadeUp}

@@ -4,6 +4,19 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { CareersService, ApplicationReceipt } from "@/app/_services/careersService";
 
+function getStatusStyle(status: string) {
+  switch (status.toLowerCase()) {
+    case "approved":
+    case "hired":
+      return "text-emerald-400 border-emerald-400/30 bg-emerald-400/10";
+    case "rejected":
+      return "text-red-400 border-red-400/30 bg-red-400/10";
+    case "under evaluation":
+    default:
+      return "text-yellow-400 border-yellow-400/30 bg-yellow-400/10";
+  }
+}
+
 export default function UserApplicationsDashboard() {
   const [applications, setApplications] = useState<ApplicationReceipt[]>([]);
   const [mounted, setMounted] = useState(false);
@@ -52,7 +65,7 @@ export default function UserApplicationsDashboard() {
                     {app.position}
                   </h4>
                 </div>
-                <span className={`text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full border ${app.statusColor}`}>
+                <span className={`text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full border ${getStatusStyle(app.status)}`}>
                   ● {app.status}
                 </span>
               </div>
